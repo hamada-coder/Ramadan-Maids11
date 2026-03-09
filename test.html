@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خادمات رمضان | Ramadan Maids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold:#C9A84C; --gold-lt:#E8C97A; --gold-dk:#8B6914;
+      --night:#0D0A05; --dark:#1A1409; --mid:#2C2010;
+      --cream:#F5EDD8; --cream-dk:#D4C4A0; --accent:#7B3F2E; --white:#FFF8EC;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Tajawal',sans-serif; background:var(--night); color:var(--cream); overflow-x:hidden; }
+    .stars-bg {
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      background: radial-gradient(ellipse at 20% 10%,rgba(201,168,76,.08) 0%,transparent 50%),
+                  radial-gradient(ellipse at 80% 90%,rgba(201,168,76,.05) 0%,transparent 50%), var(--night);
+    }
+    .stars-bg::before {
+      content:''; position:absolute; inset:0;
+      background-image:
+        radial-gradient(1px 1px at 15% 20%,rgba(255,248,236,.7) 0%,transparent 100%),
+        radial-gradient(1px 1px at 35% 55%,rgba(255,248,236,.5) 0%,transparent 100%),
+        radial-gradient(1.5px 1.5px at 55% 15%,rgba(201,168,76,.9) 0%,transparent 100%),
+        radial-gradient(1px 1px at 70% 70%,rgba(255,248,236,.6) 0%,transparent 100%),
+        radial-gradient(1px 1px at 85% 40%,rgba(255,248,236,.4) 0%,transparent 100%),
+        radial-gradient(1.5px 1.5px at 10% 80%,rgba(201,168,76,.8) 0%,transparent 100%),
+        radial-gradient(1px 1px at 45% 88%,rgba(255,248,236,.5) 0%,transparent 100%),
+        radial-gradient(1px 1px at 92% 12%,rgba(255,248,236,.6) 0%,transparent 100%),
+        radial-gradient(1px 1px at 60% 45%,rgba(201,168,76,.5) 0%,transparent 100%),
+        radial-gradient(1px 1px at 28% 35%,rgba(255,248,236,.4) 0%,transparent 100%);
+    }
+    .crescent {
+      display:inline-block; width:38px; height:38px; border-radius:50%;
+      box-shadow:inset -10px -2px 0 0 var(--gold); transform:rotate(-30deg);
+      filter:drop-shadow(0 0 8px rgba(201,168,76,.6));
+    }
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1.2rem 4rem;
+      background:linear-gradient(to bottom,rgba(13,10,5,.95),transparent);
+      border-bottom:1px solid rgba(201,168,76,.15); backdrop-filter:blur(6px); transition:background .4s;
+    }
+    nav.scrolled { background:rgba(13,10,5,.96); box-shadow:0 2px 20px rgba(0,0,0,.5); }
+    .nav-logo { display:flex; align-items:center; gap:1rem; text-decoration:none; }
+    .nav-logo-text { font-family:'Amiri',serif; font-size:1.4rem; color:var(--gold); }
+    .nav-logo-sub { font-size:.7rem; letter-spacing:.15em; color:var(--cream-dk); text-transform:uppercase; }
+    .nav-links { display:flex; gap:2.5rem; list-style:none; }
+    .nav-links a {
+      text-decoration:none; color:var(--cream-dk); font-size:.9rem; font-weight:300; transition:color .3s; position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-4px; right:0; left:0; height:1px;
+      background:var(--gold); transform:scaleX(0); transition:transform .3s;
+    }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-links a:hover::after { transform:scaleX(1); }
+    .nav-cta {
+      background:linear-gradient(135deg,var(--gold-dk),var(--gold)); color:var(--night);
+      padding:.55rem 1.5rem; border-radius:2px; font-weight:700; font-size:.85rem;
+      text-decoration:none; transition:opacity .3s,transform .2s;
+    }
+    .nav-cta:hover { opacity:.85; transform:translateY(-1px); }
+    .hero {
+      position:relative; min-height:100vh; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; text-align:center; padding:8rem 2rem 4rem; overflow:hidden;
+    }
+    .hero-pattern {
+      position:absolute; inset:0; z-index:0; opacity:.05;
+      background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-rule='evenodd'%3E%3Cpath d='M30 0l4 8h8l-6.5 5 2.5 8-8-5.5-8 5.5 2.5-8L18 8h8z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-glow {
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      width:60vw; height:60vw;
+      background:radial-gradient(circle,rgba(201,168,76,.06) 0%,transparent 65%); z-index:0;
+    }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:.6rem;
+      background:rgba(201,168,76,.12); border:1px solid rgba(201,168,76,.3);
+      color:var(--gold-lt); font-size:.78rem; letter-spacing:.12em;
+      padding:.4rem 1rem; border-radius:20px; margin-bottom:2rem;
+      animation:fadeDown .8s ease both;
+    }
+    .hero h1 {
+      font-family:'Amiri',serif; font-size:clamp(3rem,8vw,6.5rem); line-height:1.15;
+      color:var(--white); text-shadow:0 0 60px rgba(201,168,76,.2); animation:fadeUp 1s ease .2s both;
+    }
+    .hero h1 span { color:var(--gold); }
+    .hero-sub {
+      font-size:clamp(1rem,2.5vw,1.3rem); color:var(--cream-dk); font-weight:300;
+      max-width:560px; line-height:1.8; margin:1.5rem auto; animation:fadeUp 1s ease .4s both;
+    }
+    .hero-actions {
+      display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;
+      margin-top:2.5rem; animation:fadeUp 1s ease .6s both;
+    }
+    .btn-primary {
+      background:linear-gradient(135deg,var(--gold-dk),var(--gold)); color:var(--night);
+      padding:.85rem 2.2rem; border:none; font-family:'Tajawal',sans-serif; font-weight:700;
+      font-size:1rem; cursor:pointer; border-radius:3px; transition:all .3s;
+      box-shadow:0 4px 24px rgba(201,168,76,.3);
+    }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(201,168,76,.4); }
+    .btn-outline {
+      background:transparent; color:var(--gold); padding:.85rem 2.2rem;
+      border:1px solid rgba(201,168,76,.5); font-family:'Tajawal',sans-serif;
+      font-weight:500; font-size:1rem; cursor:pointer; border-radius:3px; transition:all .3s;
+    }
+    .btn-outline:hover { background:rgba(201,168,76,.08); border-color:var(--gold); }
+    .hero-scroll {
+      position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:.4rem;
+      color:rgba(201,168,76,.5); font-size:.7rem; letter-spacing:.1em; animation:pulse 2s infinite;
+    }
+    .scroll-line { width:1px; height:40px; background:linear-gradient(to bottom,var(--gold),transparent); }
+    section { position:relative; z-index:1; padding:6rem 2rem; }
+    .section-label {
+      display:flex; align-items:center; gap:1rem;
+      font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;
+    }
+    .section-label::before,.section-label::after {
+      content:''; flex:1; height:1px; background:linear-gradient(to left,rgba(201,168,76,.4),transparent);
+    }
+    .section-label::before { background:linear-gradient(to right,rgba(201,168,76,.4),transparent); }
+    .section-title { font-family:'Amiri',serif; font-size:clamp(2rem,4vw,3.2rem); text-align:center; color:var(--white); margin-bottom:1rem; }
+    .section-desc { text-align:center; color:var(--cream-dk); font-weight:300; font-size:1rem; max-width:540px; margin:0 auto 4rem; line-height:1.8; }
+    .divider { width:60px; height:2px; margin:1.2rem auto 3.5rem; background:linear-gradient(to right,transparent,var(--gold),transparent); }
+    .stats-strip {
+      background:linear-gradient(135deg,var(--mid),rgba(44,32,16,.8));
+      border-top:1px solid rgba(201,168,76,.15); border-bottom:1px solid rgba(201,168,76,.15);
+      padding:3rem 4rem; display:flex; justify-content:center; flex-wrap:wrap;
+    }
+    .stat-item { flex:1; min-width:160px; text-align:center; padding:1.5rem 2rem; border-left:1px solid rgba(201,168,76,.12); }
+    .stat-item:last-child { border-left:none; }
+    .stat-num { font-family:'Amiri',serif; font-size:3rem; color:var(--gold); line-height:1; display:block; }
+    .stat-label { font-size:.8rem; color:var(--cream-dk); margin-top:.4rem; letter-spacing:.05em; }
+    .services { background:var(--dark); }
+    .services-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:1.5px; max-width:1100px; margin:0 auto;
+      background:rgba(201,168,76,.1); border:1px solid rgba(201,168,76,.1);
+    }
+    .service-card {
+      background:var(--dark); padding:2.5rem 2rem; transition:background .3s,transform .3s;
+      cursor:default; position:relative; overflow:hidden;
+    }
+    .service-card::before {
+      content:''; position:absolute; top:0; right:0; width:0; height:2px;
+      background:var(--gold); transition:width .4s;
+    }
+    .service-card:hover { background:rgba(44,32,16,.6); }
+    .service-card:hover::before { width:100%; }
+    .service-icon {
+      width:52px; height:52px; margin-bottom:1.5rem;
+      background:rgba(201,168,76,.1); border:1px solid rgba(201,168,76,.2);
+      border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:1.6rem;
+    }
+    .service-card h3 { font-family:'Amiri',serif; font-size:1.3rem; color:var(--gold-lt); margin-bottom:.7rem; }
+    .service-card p { font-size:.88rem; color:var(--cream-dk); line-height:1.75; font-weight:300; }
+    .service-tag {
+      display:inline-block; margin-top:1.2rem; background:rgba(201,168,76,.1); color:var(--gold);
+      font-size:.7rem; letter-spacing:.1em; padding:.25rem .7rem; border-radius:2px;
+    }
+    .how { background:var(--night); }
+    .steps {
+      display:flex; max-width:900px; margin:0 auto; position:relative; flex-wrap:wrap;
+    }
+    .steps::before {
+      content:''; position:absolute; top:28px; right:10%; left:10%; height:1px;
+      background:linear-gradient(to left,transparent,var(--gold),transparent);
+    }
+    .step { flex:1; min-width:180px; text-align:center; padding:0 1.5rem; position:relative; }
+    .step-num {
+      width:56px; height:56px; border-radius:50%; background:var(--dark); border:2px solid var(--gold);
+      display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem;
+      font-family:'Amiri',serif; font-size:1.4rem; color:var(--gold); position:relative; z-index:1;
+      box-shadow:0 0 20px rgba(201,168,76,.2);
+    }
+    .step h4 { font-size:1rem; color:var(--white); margin-bottom:.5rem; }
+    .step p { font-size:.82rem; color:var(--cream-dk); line-height:1.7; font-weight:300; }
+    .features { background:linear-gradient(180deg,var(--dark) 0%,var(--night) 100%); }
+    .features-layout { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .features-visual { position:relative; display:flex; justify-content:center; align-items:center; }
+    .features-orb {
+      width:340px; height:340px; border-radius:50%;
+      background:radial-gradient(circle at 35% 35%,rgba(201,168,76,.18) 0%,rgba(44,32,16,.4) 60%,transparent 100%);
+      border:1px solid rgba(201,168,76,.15); display:flex; align-items:center; justify-content:center; font-size:6rem;
+      box-shadow:0 0 60px rgba(201,168,76,.08),inset 0 0 60px rgba(201,168,76,.04);
+    }
+    .features-orb::before {
+      content:''; position:absolute; width:380px; height:380px; border-radius:50%;
+      border:1px dashed rgba(201,168,76,.2); animation:spin 30s linear infinite;
+    }
+    .feature-list { display:flex; flex-direction:column; gap:1.5rem; }
+    .feature-item {
+      display:flex; gap:1rem; align-items:flex-start; padding:1.2rem 1.5rem;
+      background:rgba(44,32,16,.3); border:1px solid rgba(201,168,76,.08); border-radius:4px; transition:border-color .3s;
+    }
+    .feature-item:hover { border-color:rgba(201,168,76,.3); }
+    .feature-icon { font-size:1.4rem; flex-shrink:0; margin-top:.1rem; }
+    .feature-item h4 { color:var(--gold-lt); font-size:.95rem; margin-bottom:.25rem; }
+    .feature-item p { color:var(--cream-dk); font-size:.82rem; line-height:1.6; font-weight:300; }
+    .pricing { background:var(--dark); }
+    .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; max-width:900px; margin:0 auto; }
+    .pricing-card {
+      padding:2.5rem 2rem; text-align:center; background:var(--night); border:1px solid rgba(201,168,76,.12);
+      border-radius:4px; transition:all .3s; position:relative; overflow:hidden;
+    }
+    .pricing-card.featured { border-color:var(--gold); box-shadow:0 0 40px rgba(201,168,76,.1); }
+    .pricing-card.featured::before {
+      content:'الأكثر طلباً'; position:absolute; top:14px; left:50%; transform:translateX(-50%);
+      background:var(--gold); color:var(--night); font-size:.68rem; font-weight:700; padding:.2rem .8rem; border-radius:20px;
+    }
+    .pricing-card:hover:not(.featured) { border-color:rgba(201,168,76,.3); transform:translateY(-3px); }
+    .pricing-name { font-family:'Amiri',serif; font-size:1.4rem; color:var(--gold); margin-bottom:1rem; margin-top:.5rem; }
+    .pricing-price { font-family:'Amiri',serif; font-size:3rem; color:var(--white); line-height:1; }
+    .pricing-period { font-size:.8rem; color:var(--cream-dk); margin-bottom:1.5rem; }
+    .pricing-features { list-style:none; margin-bottom:2rem; }
+    .pricing-features li {
+      padding:.6rem 0; border-bottom:1px solid rgba(201,168,76,.06); font-size:.87rem; color:var(--cream-dk);
+      display:flex; align-items:center; gap:.5rem; justify-content:center;
+    }
+    .pricing-features li::before { content:'✦'; color:var(--gold); font-size:.6rem; }
+    .testimonials { background:var(--night); }
+    .testimonials-slider { max-width:750px; margin:0 auto; position:relative; overflow:hidden; }
+    .testimonials-track { display:flex; transition:transform .6s cubic-bezier(.25,.46,.45,.94); }
+    .testimonial {
+      min-width:100%; padding:3rem 3.5rem; background:rgba(44,32,16,.4);
+      border:1px solid rgba(201,168,76,.12); border-radius:4px; text-align:center;
+    }
+    .testimonial-quote {
+      font-family:'Amiri',serif; font-size:1.15rem; line-height:1.9; color:var(--cream); margin-bottom:2rem; font-style:italic;
+    }
+    .testimonial-quote::before { content:'«\00a0'; color:var(--gold); font-size:1.4rem; }
+    .testimonial-quote::after  { content:'\00a0»';  color:var(--gold); font-size:1.4rem; }
+    .testimonial-author { color:var(--gold); font-weight:700; }
+    .testimonial-city { color:var(--cream-dk); font-size:.82rem; margin-top:.2rem; }
+    .stars { color:var(--gold); font-size:.9rem; margin-bottom:.5rem; letter-spacing:.1em; }
+    .slider-dots { display:flex; justify-content:center; gap:.5rem; margin-top:1.5rem; }
+    .dot { width:8px; height:8px; border-radius:50%; background:rgba(201,168,76,.25); cursor:pointer; transition:all .3s; border:none; }
+    .dot.active { background:var(--gold); transform:scale(1.3); }
+    .ramadan-banner {
+      background:linear-gradient(135deg,var(--mid),rgba(123,63,46,.4),var(--mid));
+      border-top:1px solid rgba(201,168,76,.2); border-bottom:1px solid rgba(201,168,76,.2);
+      padding:4rem 2rem; text-align:center; position:relative; overflow:hidden;
+    }
+    .ramadan-banner::before {
+      content:'☪'; position:absolute; right:8%; top:50%; transform:translateY(-50%);
+      font-size:8rem; opacity:.04; line-height:1;
+    }
+    .ramadan-banner h2 { font-family:'Amiri',serif; font-size:clamp(1.8rem,4vw,2.8rem); color:var(--gold-lt); margin-bottom:1rem; }
+    .ramadan-banner p { color:var(--cream-dk); font-size:1rem; max-width:480px; margin:0 auto 2rem; line-height:1.8; }
+    .booking { background:var(--dark); }
+    .booking-inner { max-width:680px; margin:0 auto; background:rgba(44,32,16,.4); border:1px solid rgba(201,168,76,.12); padding:3.5rem; border-radius:4px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-bottom:1.2rem; }
+    .form-group { display:flex; flex-direction:column; gap:.4rem; }
+    .form-group label { font-size:.78rem; letter-spacing:.1em; color:var(--gold); text-transform:uppercase; }
+    .form-group input,.form-group select,.form-group textarea {
+      background:rgba(13,10,5,.6); border:1px solid rgba(201,168,76,.18); color:var(--cream);
+      padding:.8rem 1rem; border-radius:3px; font-family:'Tajawal',sans-serif; font-size:.9rem; outline:none; transition:border-color .3s;
+    }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--gold); }
+    .form-group select option { background:var(--dark); }
+    .form-group textarea { resize:vertical; min-height:100px; }
+    .form-submit {
+      width:100%; margin-top:.5rem;
+      background:linear-gradient(135deg,var(--gold-dk),var(--gold)); color:var(--night); padding:1rem; border:none;
+      font-family:'Tajawal',sans-serif; font-weight:700; font-size:1.05rem; cursor:pointer; border-radius:3px; transition:all .3s;
+      box-shadow:0 4px 24px rgba(201,168,76,.25);
+    }
+    .form-submit:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(201,168,76,.4); }
+    .form-success { display:none; text-align:center; padding:2rem; }
+    .form-success .check { font-size:3rem; margin-bottom:1rem; }
+    .form-success h3 { font-family:'Amiri',serif; color:var(--gold); font-size:1.6rem; margin-bottom:.5rem; }
+    .form-success p { color:var(--cream-dk); font-size:.9rem; }
+    footer { background:var(--night); border-top:1px solid rgba(201,168,76,.12); padding:4rem 4rem 2rem; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; max-width:1100px; margin:0 auto 3rem; }
+    .footer-brand-name { font-family:'Amiri',serif; font-size:1.6rem; color:var(--gold); display:flex; align-items:center; gap:.8rem; margin-bottom:.8rem; }
+    .footer-brand p { color:var(--cream-dk); font-size:.85rem; line-height:1.75; font-weight:300; }
+    .footer-col h4 { color:var(--gold-lt); font-size:.88rem; margin-bottom:1rem; font-weight:600; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .footer-col ul a { text-decoration:none; color:var(--cream-dk); font-size:.83rem; transition:color .3s; }
+    .footer-col ul a:hover { color:var(--gold); }
+    .footer-bottom {
+      max-width:1100px; margin:0 auto; padding-top:2rem; border-top:1px solid rgba(201,168,76,.08);
+      display:flex; justify-content:space-between; align-items:center;
+      color:rgba(212,196,160,.35); font-size:.75rem;
+    }
+    .social-links { display:flex; gap:.8rem; }
+    .social-link {
+      width:34px; height:34px; border-radius:50%; background:rgba(201,168,76,.08); border:1px solid rgba(201,168,76,.15);
+      display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:.85rem;
+      text-decoration:none; transition:all .3s;
+    }
+    .social-link:hover { background:rgba(201,168,76,.2); border-color:var(--gold); }
+    .whatsapp-fab {
+      position:fixed; bottom:2rem; left:2rem; z-index:200; width:56px; height:56px; border-radius:50%;
+      background:#25D366; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 20px rgba(37,211,102,.4); cursor:pointer; text-decoration:none;
+      color:white; font-size:1.5rem; transition:transform .3s,box-shadow .3s; animation:bounce 3s infinite;
+    }
+    .whatsapp-fab:hover { transform:scale(1.1); box-shadow:0 8px 30px rgba(37,211,102,.5); }
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes pulse    { 0%,100%{opacity:.5} 50%{opacity:1} }
+    @keyframes spin     { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes bounce   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .fade-in { opacity:0; transform:translateY(30px); transition:opacity .7s ease,transform .7s ease; }
+    .fade-in.visible { opacity:1; transform:none; }
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem} .nav-links{display:none}
+      .features-layout{grid-template-columns:1fr} .features-visual{display:none}
+      .footer-grid{grid-template-columns:1fr 1fr} .form-row{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .footer-grid{grid-template-columns:1fr} .booking-inner{padding:2rem 1.5rem} .stats-strip{padding:2rem 1rem}
+    }
+  </style>
+</head>
+<body>
+<div class="stars-bg"></div>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <span class="crescent"></span>
+    <div>
+      <div class="nav-logo-text">خادمات رمضان</div>
+      <div class="nav-logo-sub">Ramadan Maids</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">خدماتنا</a></li>
+    <li><a href="#how">كيف يعمل</a></li>
+    <li><a href="#pricing">الأسعار</a></li>
+    <li><a href="#testimonials">آراء العملاء</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">احجزي الآن</a>
+</nav>
+
+<section class="hero" style="position:relative;z-index:1;">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="hero-badge">
+      <span class="crescent" style="width:16px;height:16px;box-shadow:inset -5px -1px 0 0 var(--gold);"></span>
+      خدمة متميزة طوال شهر رمضان المبارك
+    </div>
+    <h1>نظافة بيتك<br /><span>عبادتك لنا</span></h1>
+    <p class="hero-sub">استمتعي بكل لحظة من رمضان مع عائلتك. نحن نتولى أعمال المنزل حتى تتفرغي للعبادة والراحة.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">احجزي خادمتك الآن</button>
+      <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">اعرفي أكثر</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>مرر للأسفل</span>
+  </div>
+</section>
+
+<div class="stats-strip fade-in">
+  <div class="stat-item"><span class="stat-num" data-target="2000">0</span><div class="stat-label">+ عميلة راضية</div></div>
+  <div class="stat-item"><span class="stat-num" data-target="5">0</span><div class="stat-label">سنوات خبرة</div></div>
+  <div class="stat-item"><span class="stat-num" data-target="98">0</span><div class="stat-label">٪ نسبة رضا العملاء</div></div>
+  <div class="stat-item"><span class="stat-num" data-target="150">0</span><div class="stat-label">+ خادمة مدربة</div></div>
+</div>
+
+<section class="services" id="services">
+  <div class="section-label">خدماتنا</div>
+  <h2 class="section-title">كل ما يحتاجه بيتك</h2>
+  <div class="divider"></div>
+  <div class="services-grid fade-in">
+    <div class="service-card">
+      <div class="service-icon">🧹</div>
+      <h3>تنظيف شامل يومي</h3>
+      <p>تنظيف عميق ومنظم لجميع غرف المنزل يومياً، مع الاهتمام بأدق التفاصيل لضمان بيئة نظيفة ومريحة طوال اليوم.</p>
+      <span class="service-tag">يومي</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🍽️</div>
+      <h3>تحضير السحور والإفطار</h3>
+      <p>مساعدة في تحضير وجبات السحور والإفطار وترتيب المائدة والتنظيف بعدها حتى تستمتعي بوقتك مع عائلتك.</p>
+      <span class="service-tag">رمضاني خاص</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👗</div>
+      <h3>الغسيل والكي</h3>
+      <p>غسيل الملابس وكيها بعناية فائقة، مع الاهتمام بالملابس الرمضانية والعبايات الخاصة.</p>
+      <span class="service-tag">أسبوعي</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧴</div>
+      <h3>تنظيف الحمامات والمطبخ</h3>
+      <p>تعقيم وتنظيف الحمامات والمطبخ بمواد آمنة وفعّالة لضمان صحة وسلامة أسرتك.</p>
+      <span class="service-tag">يومي</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌸</div>
+      <h3>ترتيب وتزيين المنزل</h3>
+      <p>ترتيب وتنسيق أثاث المنزل وزينة رمضان لإضفاء أجواء روحانية جميلة على بيتك.</p>
+      <span class="service-tag">بطلب</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤱</div>
+      <h3>رعاية الأطفال المنزلية</h3>
+      <p>الإشراف على الأطفال وترفيههم أثناء صلواتك وعبادتك لتتمكني من التفرغ الكامل.</p>
+      <span class="service-tag">بطلب</span>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="section-label">كيف يعمل</div>
+  <h2 class="section-title">ثلاث خطوات بسيطة</h2>
+  <div class="divider"></div>
+  <div class="steps fade-in">
+    <div class="step"><div class="step-num">١</div><h4>اختاري باقتك</h4><p>تصفحي باقاتنا المناسبة واختاري ما يناسب احتياجات منزلك ورمضانك.</p></div>
+    <div class="step"><div class="step-num">٢</div><h4>احجزي ميعادك</h4><p>حددي المواعيد المناسبة لك من خلال نموذج الحجز أو عبر واتساب.</p></div>
+    <div class="step"><div class="step-num">٣</div><h4>استقبلي خادمتك</h4><p>تصل خادمتك المدربة في الموعد المحدد وتبدأ العمل فوراً بأعلى معايير الجودة.</p></div>
+    <div class="step"><div class="step-num">٤</div><h4>استمتعي بوقتك</h4><p>تفرغي للعبادة والراحة وقضاء أجمل الأوقات مع أسرتك في رمضان.</p></div>
+  </div>
+</section>
+
+<section class="features">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">لماذا نحن</div>
+    <h2 class="section-title">التميز في كل تفصيلة</h2>
+    <div class="divider"></div>
+    <div class="features-layout fade-in">
+      <div class="feature-list">
+        <div class="feature-item"><div class="feature-icon">🛡️</div><div><h4>خادمات موثوقات ومؤمّنات</h4><p>جميع خادماتنا خضعن لفحص أمني شامل وتأمين كامل لحماية منزلك وراحة بالك.</p></div></div>
+        <div class="feature-item"><div class="feature-icon">📱</div><div><h4>تتبع وتواصل فوري</h4><p>تابعي الخدمة عبر تطبيقنا وتواصلي مع الخادمة والدعم في أي وقت.</p></div></div>
+        <div class="feature-item"><div class="feature-icon">✨</div><div><h4>تدريب متخصص رمضاني</h4><p>خادماتنا مدربات خصيصاً على احتياجات شهر رمضان المبارك وخصوصيته.</p></div></div>
+        <div class="feature-item"><div class="feature-icon">💎</div><div><h4>ضمان الرضا أو استرداد المبلغ</h4><p>غير راضية؟ نعيد لك المبلغ كاملاً أو نرسل خادمة أخرى فوراً دون أي تعقيد.</p></div></div>
+      </div>
+      <div class="features-visual"><div class="features-orb">🌙</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="section-label">الأسعار</div>
+  <h2 class="section-title">باقات رمضان الخاصة</h2>
+  <div class="divider"></div>
+  <div class="pricing-grid fade-in">
+    <div class="pricing-card">
+      <div class="pricing-name">باقة النور</div>
+      <div class="pricing-price">٢٩٩<small style="font-size:1.2rem"> ر.س</small></div>
+      <div class="pricing-period">/ أسبوع</div>
+      <ul class="pricing-features">
+        <li>٣ أيام في الأسبوع</li><li>٤ ساعات يومياً</li><li>تنظيف عام</li><li>غسيل الملابس</li><li>دعم واتساب</li>
+      </ul>
+      <button class="btn-outline" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">اختاري هذه الباقة</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-name">باقة القمر</div>
+      <div class="pricing-price">٤٩٩<small style="font-size:1.2rem"> ر.س</small></div>
+      <div class="pricing-period">/ أسبوع</div>
+      <ul class="pricing-features">
+        <li>٥ أيام في الأسبوع</li><li>٦ ساعات يومياً</li><li>تنظيف شامل + مطبخ</li><li>تحضير الإفطار</li><li>كي الملابس</li><li>أولوية في الدعم</li>
+      </ul>
+      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">اختاري هذه الباقة</button>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-name">باقة الهلال</div>
+      <div class="pricing-price">٧٩٩<small style="font-size:1.2rem"> ر.س</small></div>
+      <div class="pricing-period">/ أسبوع</div>
+      <ul class="pricing-features">
+        <li>يومياً طوال رمضان</li><li>٨ ساعات يومياً</li><li>خدمات كاملة شاملة</li><li>سحور وإفطار</li><li>رعاية الأطفال</li><li>تزيين المنزل</li><li>دعم ٢٤/٧</li>
+      </ul>
+      <button class="btn-outline" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">اختاري هذه الباقة</button>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-label">آراء العملاء</div>
+  <h2 class="section-title">ماذا تقول عميلاتنا</h2>
+  <div class="divider"></div>
+  <div class="testimonials-slider fade-in">
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">أول مرة في حياتي أستمتع برمضان بدون تعب. الخادمة وصلت في الموعد وعملت بصمت وإتقان. ما قصرتوا أبداً، رمضان كريم عليكم.</p>
+        <div class="testimonial-author">أم عبدالله</div><div class="testimonial-city">الرياض</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">خدمة ممتازة جداً. الخادمة مهذبة وأمينة والتنظيف احترافي. استطعت التفرغ لأولادي وعبادتي طوال الشهر الفضيل.</p>
+        <div class="testimonial-author">منى السالم</div><div class="testimonial-city">جدة</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">باقة الهلال تستحق كل ريال. المنزل نظيف، الإفطار جاهز، والأطفال بخير. هذا هو رمضان اللي كنت أتمناه دايماً.</p>
+        <div class="testimonial-author">دانة العمري</div><div class="testimonial-city">الدمام</div>
+      </div>
+    </div>
+    <div class="slider-dots">
+      <button class="dot active" onclick="goToSlide(0)"></button>
+      <button class="dot" onclick="goToSlide(1)"></button>
+      <button class="dot" onclick="goToSlide(2)"></button>
+    </div>
+  </div>
+</section>
+
+<div class="ramadan-banner fade-in">
+  <h2>🌙 رمضان كريم – عروض محدودة</h2>
+  <p>احجزي الآن واحصلي على خصم ١٥٪ على أي باقة عند الحجز قبل بدء الشهر المبارك</p>
+  <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">احجزي بسعر خاص</button>
+</div>
+
+<section class="booking" id="booking">
+  <div class="section-label">احجزي الآن</div>
+  <h2 class="section-title">ابدئي رمضانك بشكل صحيح</h2>
+  <div class="divider"></div>
+  <div class="booking-inner fade-in">
+    <div id="bookingForm">
+      <div class="form-row">
+        <div class="form-group"><label>الاسم الكريم</label><input type="text" placeholder="اسمك الكريم" /></div>
+        <div class="form-group"><label>رقم الجوال</label><input type="tel" placeholder="05xxxxxxxx" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>المدينة</label>
+          <select><option value="">اختاري المدينة</option><option>الرياض</option><option>جدة</option><option>الدمام</option><option>مكة المكرمة</option><option>المدينة المنورة</option><option>الخبر</option></select>
+        </div>
+        <div class="form-group"><label>الباقة المطلوبة</label>
+          <select><option value="">اختاري الباقة</option><option>باقة النور – ٢٩٩ ر.س</option><option>باقة القمر – ٤٩٩ ر.س</option><option>باقة الهلال – ٧٩٩ ر.س</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>تاريخ البدء</label><input type="date" /></div>
+        <div class="form-group"><label>حجم المنزل</label>
+          <select><option value="">اختاري</option><option>شقة صغيرة (٢-٣ غرف)</option><option>فيلا متوسطة (٤-٥ غرف)</option><option>فيلا كبيرة (٦+ غرف)</option></select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:1.2rem;"><label>ملاحظات خاصة</label><textarea placeholder="أي طلبات خاصة أو تفاصيل إضافية تودين إضافتها..."></textarea></div>
+      <button class="form-submit" onclick="submitForm()">إرسال طلب الحجز 🌙</button>
+    </div>
+    <div class="form-success" id="formSuccess">
+      <div class="check">✅</div>
+      <h3>تم استلام طلبك!</h3>
+      <p>سيتواصل معك فريقنا خلال ساعتين لتأكيد الحجز. رمضان كريم!</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">
+        <span class="crescent" style="width:22px;height:22px;box-shadow:inset -7px -1px 0 0 var(--gold);"></span>
+        خادمات رمضان
+      </div>
+      <p>خدمة تنظيف منزلية متميزة خصيصاً لشهر رمضان المبارك. نساعدك لتتفرغي للعبادة ونحن نعتني بمنزلك.</p>
+      <div class="social-links" style="margin-top:1.2rem;">
+        <a class="social-link" href="#">𝕏</a><a class="social-link" href="#">in</a>
+        <a class="social-link" href="#">📘</a><a class="social-link" href="#">📸</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>خدماتنا</h4><ul><li><a href="#">التنظيف اليومي</a></li><li><a href="#">تحضير الوجبات</a></li><li><a href="#">الغسيل والكي</a></li><li><a href="#">رعاية الأطفال</a></li><li><a href="#">تزيين المنزل</a></li></ul></div>
+    <div class="footer-col"><h4>روابط سريعة</h4><ul><li><a href="#">من نحن</a></li><li><a href="#">الباقات والأسعار</a></li><li><a href="#">الأسئلة الشائعة</a></li><li><a href="#">المدونة</a></li><li><a href="#">انضمي إلينا</a></li></ul></div>
+    <div class="footer-col"><h4>تواصلي معنا</h4><ul><li><a href="#">📞 920-000-000</a></li><li><a href="#">💬 واتساب</a></li><li><a href="#">✉️ info@ramadanmaids.sa</a></li><li><a href="#">📍 المملكة العربية السعودية</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© ٢٠٢٥ خادمات رمضان • جميع الحقوق محفوظة</span>
+    <span>صُنع بـ ❤️ لكل أم مسلمة</span>
+  </div>
+</footer>
+
+<a class="whatsapp-fab" href="https://wa.me/01060962943" target="_blank" title="تواصلي عبر واتساب">💬</a>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 80));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function animateCounter(el, target, duration = 1600) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = Math.floor(start).toLocaleString('ar-SA');
+    }, 16);
+  }
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('[data-target]').forEach(el => animateCounter(el, +el.dataset.target));
+        counterObs.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  const statsEl = document.querySelector('.stats-strip');
+  if (statsEl) counterObs.observe(statsEl);
+
+  let current = 0;
+  const track = document.getElementById('testimonialsTrack');
+  const dots = document.querySelectorAll('.dot');
+  function goToSlide(n) {
+    current = n;
+    track.style.transform = `translateX(${n * 100}%)`;
+    dots.forEach((d,i) => d.classList.toggle('active', i === n));
+  }
+  setInterval(() => goToSlide((current + 1) % 3), 4500);
+
+  function submitForm() {
+    const form = document.getElementById('bookingForm');
+    const success = document.getElementById('formSuccess');
+    form.style.opacity = '0';
+    form.style.transform = 'scale(.95)';
+    setTimeout(() => { form.style.display = 'none'; success.style.display = 'block'; }, 350);
+  }
+</script>
+</body>
+</html>
